@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hyperlocal Community Radar</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome icons -->
+  <script src="https://kit.fontawesome.com/a2d9b6c2f6.js" crossorigin="anonymous"></script>
+
+  <!-- Plotly -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo">🛰 <span>Community Radar</span></div>
+    </div>
+
+    <div class="nav-center">
+      <input id="searchBox" placeholder="Search location or area..." />
+    </div>
+
+    <div class="nav-right">
+      <button id="reportBtn" class="btn primary">Report Issue</button>
+      <button class="btn ghost">Login</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-left">
+      <h1>Hyperlocal Community Health & Cleanliness Radar</h1>
+      <p class="tagline">Spot. Share. Solve. — Community-powered monitoring for cleaner neighborhoods.</p>
+      <div class="hero-cta">
+        <button id="heroReport" class="btn large primary">Report an Issue</button>
+        <a href="#dashboard" class="btn outline">View Dashboard</a>
+      </div>
+
+      <div class="quick-cards">
+        <div class="quick-card" data-cat="Garbage"><i class="fas fa-trash"></i><span>Garbage & Cleanliness</span></div>
+        <div class="quick-card" data-cat="Road"><i class="fas fa-road"></i><span>Road & Infrastructure</span></div>
+        <div class="quick-card" data-cat="Water"><i class="fas fa-water"></i><span>Water & Drainage</span></div>
+        <div class="quick-card" data-cat="Safety"><i class="fas fa-lightbulb"></i><span>Safety & Lighting</span></div>
+        <div class="quick-card" data-cat="Other"><i class="fas fa-tags"></i><span>Other Issues</span></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=60" alt="city" />
+    </div>
+  </header>
+
+  <!-- INFO / RECENT REPORTS -->
+  <main>
+    <section class="content-top">
+      <div class="left-col">
+        <h2>Recent Reports</h2>
+        <div id="reportsFeed" class="reports-feed">
+          <!-- JS inserts report cards here -->
+        </div>
+      </div>
+
+      <aside class="right-col">
+        <div class="glass-card small">
+          <h3>Live Alerts</h3>
+          <ul id="alertList" class="alert-list">
+            <!-- JS inserts alerts -->
+          </ul>
+        </div>
+
+        <div class="glass-card small legend">
+          <h3>Legend</h3>
+          <div class="legend-row"><span class="dot low"></span><span>Low</span></div>
+          <div class="legend-row"><span class="dot med"></span><span>Medium</span></div>
+          <div class="legend-row"><span class="dot high"></span><span>High</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- DASHBOARD: charts -->
+    <section id="dashboard" class="dashboard-grid">
+      <div class="glass-card chart-card">
+        <h3>Garbage Hotspot</h3>
+        <div id="garbageChart" class="chart-div"></div>
+      </div>
+
+      <div class="glass-card chart-card">
+        <h3>Air Quality (PM2.5)</h3>
+        <div id="airChart" class="chart-div"></div>
+      </div>
+
+      <div class="glass-card chart-card">
+        <h3>Traffic Congestion</h3>
+        <div id="trafficChart" class="chart-div"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>© <span id="year"></span> Hyperlocal Community Radar — Spot. Share. Solve.</div>
+    <div class="footer-links">
+      <a href="#about">About</a> • <a href="#contact">Contact</a> • <a href="#">Privacy</a>
+    </div>
+  </footer>
+
+  <!-- REPORT MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Report an Issue</h3>
+        <button id="modalClose" class="btn ghost small">✕</button>
+      </div>
+
+      <form id="reportForm" class="form">
+        <label>Category</label>
+        <select id="category" required>
+          <option value="Garbage">Garbage</option>
+          <option value="Road">Road</option>
+          <option value="Water">Water</option>
+          <option value="Safety">Safety</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label>Location (Area / Landmark)</label>
+        <input id="location" placeholder="e.g., Main Market, Bus Stand" required />
+
+        <label>Description</label>
+        <textarea id="desc" rows="3" placeholder="Short description..." required></textarea>
+
+        <label>Upload Photo</label>
+        <input id="photoInput" type="file" accept="image/*" />
+
+        <div id="preview" class="preview"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Submit Report</button>
+          <button type="button" id="modalCancel" class="btn ghost">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
+</body>
+</html>
